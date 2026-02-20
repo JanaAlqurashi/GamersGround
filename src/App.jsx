@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import CreateAccount from "./pages/createAccount";
 import ScoutproInfo from "./pages/scoutproInfo";
+import ScoutProfile from "./pages/ScoutProfile";
 
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Route path="/Login" element={<Login />} />
          <Route path="/CreateAccount" element={<CreateAccount />} />
          <Route path="/ScoutproInfo" element={<ScoutproInfo />} />
+         <Route path="/ScoutProfile" element={<ScoutProfile />} />
         
       </Routes>
     </BrowserRouter>

@@ -6,7 +6,12 @@ import emailIcon from "../assets/email.png";
 import securityIcon from "../assets/security.png";
 import retryIcon from "../assets/retry.png";
 import profileIcon from "../assets/profile.png";
+import { useNavigate } from "react-router-dom";
+
+
 function ScoutproInfo() {
+
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     organizationName: "",
@@ -19,9 +24,17 @@ function ScoutproInfo() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit= () => {
+    console.log("Navigate to Scout Profile");
+  
+     navigate("/ScoutProfile");
+
+  };
+  const handleformSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted:", formData);
+     navigate("/ScoutProfile");
+
   };
 
   const handleSendCode = (e) => {
@@ -61,7 +74,7 @@ function ScoutproInfo() {
 
       {/* Form */}
       <form
-        onSubmit={handleSubmit}
+        onSubmit={handleformSubmit}
         className="flex flex-col gap-6 mt-6 w-[327px] mb-8"
       >
         {/* Personal Info */}
@@ -170,7 +183,15 @@ function ScoutproInfo() {
         {/* Submit Button */}
         <button
           type="submit"
-          className="w-full h-14 bg-[#094379] text-white rounded-xl text-base mt-2"
+          onClick={handleSubmit}
+          className="w-full h-14 
+bg-gradient-to-r from-blue-700 to-blue-900 
+text-white rounded-2xl 
+flex items-center justify-center gap-2 
+shadow-lg 
+hover:scale-[1.02] 
+active:scale-95 
+transition"
         >
           Submit Profile
         </button>
