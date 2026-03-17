@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import gamersground from "../assets/gamersground.png";
 import login from "../assets/login.png";
-import CreateAccount from "../assets/CreateAccount.png";
+import CreateAccountlogo from "../assets/CreateAccountlogo.png";
+
 
 function Home(){
   const [isLoginHovered, setIsLoginHovered] = useState(false);
@@ -12,17 +13,17 @@ function Home(){
 
   const handleLoginClick = () => {
     console.log("Navigate to login");
-    navigate("/PlayerTournament");
+  
   };
 
   const handleCreateAccountClick = () => {
     console.log("Navigate to create account");
-     navigate("/PlayerProfInfo");
+   navigate("/CreateAccount");
   };
 
-  const handleContactSupportClick = () => {
+  function handleContactSupportClick() {
     console.log("Navigate to contact support");
-  };
+  }
   
 
   return (
@@ -86,7 +87,7 @@ function Home(){
                   <div className="ml-[26px] w-[275px] mt-[26px] flex gap-4">
                     <div className="w-12 h-12 flex bg-[#307acf] rounded-xl items-center justify-center">
                       <img
-                        src={CreateAccount}
+                        src={CreateAccountlogo}
                         alt=""
                         className="w-5 h-5"
                       />

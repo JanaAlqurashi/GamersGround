@@ -4,6 +4,10 @@ import Login from "./pages/Login";
 import PlayerProfInfo from "./pages/PlayerProfInfo";
 import SubmitTournament from "./pages/SubmitTournament";
 import PlayerTournament from "./pages/PlayerTournament";
+import CreateAccount from "./pages/createAccount";
+import ScoutproInfo from "./pages/scoutproInfo";
+import ScoutProfile from "./pages/ScoutProfile";
+
 
 function App() {
   return (
@@ -14,6 +18,10 @@ function App() {
          <Route path="/PlayerProfInfo" element={<PlayerProfInfo />} />
          <Route path="/PlayerTournament" element={<PlayerTournament />} />
          <Route path="/submitTournament" element={<SubmitTournament />} />
+         <Route path="/CreateAccount" element={<CreateAccount />} />
+         <Route path="/ScoutproInfo" element={<ScoutproInfo />} />
+         <Route path="/ScoutProfile" element={<ScoutProfile />} />
+        
       </Routes>
     </BrowserRouter>
   );
