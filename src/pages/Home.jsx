@@ -12,12 +12,12 @@ function Home(){
 
   const handleLoginClick = () => {
     console.log("Navigate to login");
-    navigate("/Login");
+    navigate("/PlayerTournament");
   };
 
   const handleCreateAccountClick = () => {
     console.log("Navigate to create account");
-   // navigate("/CreateAccount");
+     navigate("/PlayerProfInfo");
   };
 
   const handleContactSupportClick = () => {
