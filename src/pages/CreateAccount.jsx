@@ -12,7 +12,7 @@ function CreateAccount() {
    //the create button submition 
   const handleSubmit = () => {
     if (selectedAccountType === "player") {
-      navigate("/player");
+      navigate("/PlayerProfInfo");
     } else if (selectedAccountType === "scout") {
       
       navigate("/ScoutproInfo");
@@ -45,11 +45,11 @@ function CreateAccount() {
         Create your account to get started
       </p>
 
-      //the Form 
-        <AccountFormSection
-  selectedAccountType={selectedAccountType}
-  setSelectedAccountType={setSelectedAccountType}
-/>
+      {/* the Form */}
+      <AccountFormSection
+        selectedAccountType={selectedAccountType}
+        setSelectedAccountType={setSelectedAccountType}
+      />
 
 
 
@@ -61,7 +61,7 @@ function CreateAccount() {
         Create Account
       </button>
 
-      // Log in section 
+      {/* Log in section */}
       <CreateAccountButtonSection />
     </div>
   );

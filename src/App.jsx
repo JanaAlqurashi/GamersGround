@@ -2,9 +2,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import PlayerProfInfo from "./pages/PlayerProfInfo";
+import PlayerProfile from "./pages/PlayerProfile";
 import SubmitTournament from "./pages/SubmitTournament";
 import PlayerTournament from "./pages/PlayerTournament";
-import CreateAccount from "./pages/createAccount";
+import CreateAccount from "./pages/CreateAccount";
 import ScoutproInfo from "./pages/scoutproInfo";
 import ScoutProfile from "./pages/ScoutProfile";
 
@@ -18,6 +19,7 @@ function App() {
          <Route path="/PlayerProfInfo" element={<PlayerProfInfo />} />
          <Route path="/PlayerTournament" element={<PlayerTournament />} />
          <Route path="/submitTournament" element={<SubmitTournament />} />
+         <Route path="/PlayerProfile" element={<PlayerProfile />} />
          <Route path="/CreateAccount" element={<CreateAccount />} />
          <Route path="/ScoutproInfo" element={<ScoutproInfo />} />
          <Route path="/ScoutProfile" element={<ScoutProfile />} />

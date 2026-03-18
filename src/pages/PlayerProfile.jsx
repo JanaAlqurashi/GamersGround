@@ -1,11 +1,12 @@
-import calendar from "./calendar.png";
-import dots from "./dots.svg";
-import propic from "./profile.svg";
-import statsIcon from "./stat.svg";
-import discord from "./discord.svg";
-import insta from "./insta.svg";
-import snap from "./snap.svg";
-import x from "./x.svg";
+import calendar from "../assets/calendar.png";
+import dots from "../assets/dots.svg";
+import PlayerProfileTop from "./PlayerProfileTop"
+import propic from "../assets/profile.png";
+import statsIcon from "../assets/stat.svg";
+import discord from "../assets/discord.svg";
+import insta from "../assets/insta.svg";
+import snap from "../assets/snap.svg";
+import x from "../assets/x.svg";
 
 // Small reusable components
 
@@ -42,27 +43,10 @@ const TrophyCard = ({ icon, title, subtitle, count }) => (
 
 export default function PlayerProfile() {
   return (
-    <div className="max-w-[375px] mx-auto bg-white border rounded-xl overflow-hidden flex flex-col">
-
-      {/* Header */}
-      <header className="bg-[#08223e] text-white flex justify-between items-center px-4 py-3">
-        <span className="text-lg">Player Profile</span>
-        <div className="flex gap-3">
-          <img src={calendar} alt="calendar" className="w-5 h-5" />
-          <img src={dots} alt="menu" className="w-5 h-5" />
-        </div>
-      </header>
-
-      {/* Profile card */}
-      <section className="flex flex-col items-center py-6 border-b">
-        <img src={propic} alt="Player" className="w-28 h-28 mb-4" />
-        <h2 className="text-xl font-semibold">Ahmed Al-Rashid</h2>
-        <p className="text-sm text-neutral-600">Player</p>
-
-        <button className="mt-3 text-sm bg-neutral-100 px-4 py-1 rounded">
-          Following
-        </button>
-      </section>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-6">
+      <div className="w-[375px] bg-[#eaf1ff] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden border border-white/10">
+      
+      <PlayerProfileTop/>
 
       {/* Player info */}
       <section className="bg-neutral-50 px-4 py-5 space-y-3">
@@ -154,5 +138,7 @@ export default function PlayerProfile() {
       </nav>
 
     </div>
+    </div>
+    
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Avatar from "../assets/Arrow.png";
 import Arrow from "../assets/Arrow.png";
 import MaleIcon from "../assets/male.png";
@@ -6,6 +7,7 @@ import FemaleIcon from "../assets/female.png";
 import SubmitIcon from "../assets/right.png";
 
 function PlayerProfInfo() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     age: "",
@@ -25,7 +27,7 @@ function PlayerProfInfo() {
     console.log("Form submitted:", formData);
     if (formData.name && formData.age && formData.mainGame && formData.gender) {
        alert("Form submitted! Check console.");
-      // navigate("/success"); 
+      navigate("/PlayerProfile"); 
   }
    
   };
