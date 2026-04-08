@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-
 import calendar from "../assets/calendar.png";
 import treeDots from "../assets/treeDots.png";
 import Following from "../assets/Following.png";
@@ -9,6 +8,11 @@ import avatarImg from "../assets/Arrow.png";
 const PlayerProfileTop = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
+  function handleTournamentCalenderClick() {
+    console.log("Navigate to tournamentCalender");
+    navigate("/tournamentCalendar");
+  }
 
   const [player, setPlayer] = useState(null);
 
@@ -36,7 +40,10 @@ const PlayerProfileTop = () => {
         <div></div>
         <span>Player Profile</span>
         <div className="flex gap-3">
-          <button className="hover:scale-110 transition">
+          <button
+            className="hover:scale-110 transition"
+            onClick={handleTournamentCalenderClick}
+          >
             <img src={calendar} alt="Calendar" className="w-5" />
           </button>
           <button className="hover:scale-110 transition">
