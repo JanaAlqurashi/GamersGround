@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Avatar from "../assets/player.png";
 import Arrow from "../assets/Arrow.png";
@@ -35,13 +36,28 @@ function PlayerProfInfo() {
       setProfileImage(imageUrl);
     }
   };
+  useEffect(() => {
+    axios.get('http://127.0.0.1:8000/api/player-profile')
+      .then((res) => {
+        setFormData(res.data);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, []);
 
-  const handleSubmit = () => {
-    console.log("Form submitted:", formData);
-    if (formData.name && formData.age && formData.mainGame && formData.gender) {
-      alert("Form submitted! Check console.");
-      navigate("/PlayerProfile");
-    }
+ const handleSubmit = (e) => {
+    if (e) e.preventDefault();
+    
+    axios.put('http://127.0.0.1:8000/api/player-profile', formData)
+      .then((res) => {
+        alert("Success!");
+        navigate("/PlayerProfile");
+      })
+      .catch((err) => {
+        alert("Error!");
+        console.error(err);
+      });
   };
 
   const isFormValid =
