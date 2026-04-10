@@ -13,13 +13,13 @@ function CreateAccount() {
   const handleSubmit = () => {
     if (selectedAccountType === "player") {
       navigate("/PlayerProfInfo");
-    } else if (selectedAccountType === "scout") {
-      
+    } else if (selectedAccountType === "scout") { 
       navigate("/ScoutproInfo");
     } else {
       alert("Please select an account type");
     }
   };
+  
   
   return (
     <div className="flex flex-col items-center bg-[#e3ecff] border-2 border-neutral-300 rounded-xl w-[375px] mx-auto">

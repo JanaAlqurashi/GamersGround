@@ -8,6 +8,7 @@ import PlayerTournament from "./pages/PlayerTournament";
 import CreateAccount from "./pages/CreateAccount";
 import ScoutproInfo from "./pages/scoutproInfo";
 import ScoutProfile from "./pages/ScoutProfile";
+import ChangePassword from "./pages/ChangePassword";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
          <Route path="/CreateAccount" element={<CreateAccount />} />
          <Route path="/ScoutproInfo" element={<ScoutproInfo />} />
          <Route path="/ScoutProfile" element={<ScoutProfile />} />
+         <Route path="/ChangePassword" element={<ChangePassword />} />
         
       </Routes>
     </BrowserRouter>

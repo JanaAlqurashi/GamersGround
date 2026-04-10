@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 function CreateAccountButtonSection() {
   const navigate = useNavigate();
+  
   const handleLoginClick = () => {
     console.log("Navigate to login");
     navigate("/Login");

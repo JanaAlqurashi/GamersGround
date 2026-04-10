@@ -1,4 +1,5 @@
 import { useState } from "react";
+import api from "../api/";
 import emailIcon from "../assets/email.png";
 import playerIcon from "../assets/player.png";
 import scoutIcon from "../assets/scoutIcon.png";
@@ -14,6 +15,20 @@ function AccountFormSection({ selectedAccountType, setSelectedAccountType }) {
     { id: 1, text: "At least 8 characters", met: password.length >= 8 },
     { id: 2, text: "Contains at least one number", met: /\d/.test(password) },
   ];
+
+  const submit = async (e) => {
+    e.preventDefault();
+
+    await api.get("/sanctum/csrf-cookie");
+
+    await api.post("/api/register", {
+       email: email,
+        password: password,
+       type: selectedAccountType
+    });
+
+  };
+
 
   return (
     <div className="flex flex-col gap-6 mt-6 w-[327px]">
