@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import { Calendar, Clock, Link as LinkIcon, Plus, X, ChevronLeft, ChevronRight, Edit2, Trash2, Eye } from 'lucide-react';
+//import { Calendar, Clock, Link as LinkIcon, Plus, X, ChevronLeft, ChevronRight, Edit2, Trash2, Eye } from 'lucide-react';
 
 function AddTournament(){
   const [showModal, setShowModal] = useState(true);
