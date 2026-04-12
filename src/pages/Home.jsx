@@ -13,7 +13,7 @@ function Home(){
 
   const handleLoginClick = () => {
     console.log("Navigate to login");
-  
+    navigate("/Login");
   };
 
   const handleCreateAccountClick = () => {
@@ -23,8 +23,10 @@ function Home(){
 
   function handleContactSupportClick() {
     console.log("Navigate to contact support");
-  }
+     console.log(gamersground);
   
+  }
+ 
 
   return (
     <div className="min-h-screen flex justify-center items-center bg-black">
@@ -35,7 +37,7 @@ function Home(){
             
             <header className="ml-[11px] w-[353px] h-[204px] relative mt-[13px]">
               <div className="absolute top-[-13px] left-[-11px] w-[375px] h-[229px] bg-[#e3ecff] rounded-[20px] shadow-[0px_8px_24px_#00000040] blur-[2px]" />
-
+              
               <img
                 className="absolute top-[18px] left-[46px] w-[259px] h-[138px]"
                 alt="Gamers Ground Logo"

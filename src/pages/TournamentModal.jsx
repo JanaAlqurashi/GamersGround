@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, X, Link as LinkIcon } from 'lucide-react';
+//import { Plus, X, Link as LinkIcon } from 'lucide-react';
 
 const TournamentModal = ({ onClose }) => {
   return (
