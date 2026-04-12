@@ -25,7 +25,7 @@ function TournamentCalendarSection() {
               </p>
             </div>
           </div>
-
+ 
           <button
             type="button"
             role="switch"
@@ -36,6 +36,7 @@ function TournamentCalendarSection() {
               isVisible ? "bg-[#1d5673]" : "bg-neutral-300"
             }`}
           >
+            
             <div
               className={`w-4 h-4 bg-white rounded-full shadow transition-transform duration-200 ${
                 isVisible ? "translate-x-7" : "translate-x-1"

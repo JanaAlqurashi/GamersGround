@@ -4,6 +4,7 @@ import calendar from "../assets/calendar.png";
 import treeDots from "../assets/treeDots.png";
 import Following from "../assets/Following.png";
 import avatarImg from "../assets/Arrow.png";
+import editIcon from "../assets/edit.svg";
 
 const PlayerProfileTop = () => {
   const navigate = useNavigate();
@@ -12,6 +13,10 @@ const PlayerProfileTop = () => {
   function handleTournamentCalenderClick() {
     console.log("Navigate to tournamentCalender");
     navigate("/tournamentCalendar");
+  }
+  function handleEditClick() {
+    console.log("Navigate to EditAcoount");
+    navigate("/EditAccount");
   }
 
   const [player, setPlayer] = useState(null);
@@ -46,6 +51,7 @@ const PlayerProfileTop = () => {
           >
             <img src={calendar} alt="Calendar" className="w-5" />
           </button>
+          
           <button className="hover:scale-110 transition">
             <img src={treeDots} alt="Menu" className="w-1.5" />
           </button>
@@ -53,7 +59,14 @@ const PlayerProfileTop = () => {
       </header>
 
       {/* PLAYER INFO */}
-      <div className="bg-white flex flex-col items-center pt-6 pb-4">
+      <div className="bg-white flex flex-col items-center pt-6 pb-4 relative">
+
+        <button
+          className="absolute top-2 right-4 hover:scale-110 transition"
+          onClick={handleEditClick}
+        >
+          <img src={editIcon} alt="Edit" className="w-5" />
+        </button>
 
         {/* PLAYER IMAGE */}
         <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-200">

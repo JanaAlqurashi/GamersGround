@@ -9,6 +9,7 @@ import CreateAccount from "./pages/CreateAccount";
 import ScoutproInfo from "./pages/scoutproInfo";
 import ScoutProfile from "./pages/ScoutProfile";
 import TournamentCalendar from "./pages/tournamentCalendar";
+import EditAccount from "./pages/EditAccount";
 
 import AddTournament from "./pages/AddTournament";
 function App() {
@@ -26,6 +27,7 @@ function App() {
          <Route path="/ScoutProfile" element={<ScoutProfile />} />
          <Route path="/tournamentCalendar" element={<TournamentCalendar />} />
          <Route path="/AddTournament" element={<AddTournament />} />
+         <Route path="/EditAccount" element={<EditAccount />} />
         
       </Routes>
     </BrowserRouter>
