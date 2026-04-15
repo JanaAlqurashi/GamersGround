@@ -47,7 +47,7 @@ const submit = async (e) => {
       alert("Please select an account type");
     }
   } catch (error) {
-    console.log(error.response.data); // 🔥 هذا أهم سطر
+    console.log(error.response.data); 
   }
 };
 

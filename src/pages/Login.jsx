@@ -1,39 +1,29 @@
 //this is the log in page
 import { useState } from "react";
 import playerIcon from "../assets/player.png";
+import api from "../api/";
+import { useNavigate } from "react-router-dom";
 //import scoutIcon from "../assets/scout.png";
 
-function Loguin() {
-  const [Email, setEmail] = useState("");
-  const [Password, setPassword] = useState("");
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    
+         const res = await api.post("http://localhost:8000/api/login", {
+           email: email,
+           password: password,
+         });
 
-    const data = { Email, Password };
-
-    console.log("login:", data);
-
-    try {
-      const response = await fetch("http://127.0.0.1:8000/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-      });
-
-      const result = await response.json();
-      console.log(result);
-    } catch (error) {
-      console.error("Error:", error);
+     if (res.data.profile_completed) {
+      navigate("/PlayerProfile");
+    }else {
+      navigate("/PlayerProfInfo");
     }
   };
-
-  /*const handleScoutLogin = (e) => {
-    e.preventDefault();
-    console.log("Scout login:", { scoutId, scoutPassword });
-  };*/
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-center bg-[#111010] p-4 m-0">
@@ -72,7 +62,7 @@ function Loguin() {
                   id="email"
                   placeholder="Enter email"
                   type="email"
-                  value={Email}
+                  value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
@@ -83,7 +73,7 @@ function Loguin() {
                   id="password"
                   placeholder="Enter password"
                   type="password"
-                  value={Password}
+                  value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
@@ -93,7 +83,7 @@ function Loguin() {
             </form>
           </section>
 
-       {/*
+       {/* 
           <section className="bg-white p-6 rounded-lg border border-neutral-200 shadow-lg">
             <div className="flex flex-col items-center mb-4">
               
@@ -150,4 +140,4 @@ function Loguin() {
   );
 }
 
-export default Loguin;
+export default Login;

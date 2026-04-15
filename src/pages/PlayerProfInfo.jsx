@@ -8,7 +8,22 @@ import FemaleIcon from "../assets/female.png";
 import SubmitIcon from "../assets/right.png";
 
 function PlayerProfInfo() {
+  const [ageError, setAgeError] = useState("");
   const navigate = useNavigate();
+
+const handleAgeChange = (value) => {
+  const today = new Date();
+  const birthDate = new Date(value);
+  const age = today.getFullYear() - birthDate.getFullYear();
+
+  if (age < 10 || age > 99) {
+    setAgeError("Age must be between 10 and 99");
+  } else {
+    setAgeError("");
+  }
+
+  setFormData((prev) => ({ ...prev, age: value }));
+};
 
   const [formData, setFormData] = useState({
     name: "",
@@ -137,19 +152,20 @@ function PlayerProfInfo() {
             <label className="text-sm text-gray-700">
               Age <span className="text-red-500">*</span>
             </label>
-            <input
-              type="number"
-              value={formData.age}
-              onChange={(e) => handleInputChange("age", e.target.value)}
-              min="10"
-              max="99"
-              className="w-full h-12 mt-1 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none transition"
-              placeholder="Enter your age"
-              required
-            />
-            <p className="text-xs text-gray-400 mt-1">
-              Age must be between 10 and 99
-            </p>
+           <input
+              type="date"
+             value={formData.age}
+             onChange={(e) => handleAgeChange(e.target.value)}
+             className={`w-full h-12 mt-1 px-4 rounded-xl border ${
+             ageError ? "border-red-500" : "border-gray-300"
+            } focus:ring-2 focus:ring-blue-400 outline-none transition`}
+               required
+              />
+              {ageError && (
+                 <p className="text-red-500 text-xs mt-1">
+                 {ageError}
+                </p>
+              )}
           </div>
 
           {/* Main Game */}
