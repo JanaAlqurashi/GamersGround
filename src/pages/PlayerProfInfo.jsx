@@ -61,19 +61,34 @@ const handleAgeChange = (value) => {
       });
   }, []);
 
- const handleSubmit = (e) => {
-    if (e) e.preventDefault();
-    
-    axios.put('http://127.0.0.1:8000/api/player-profile', formData)
-      .then((res) => {
-        alert("Success!");
-        navigate("/PlayerProfile");
-      })
-      .catch((err) => {
-        alert("Error!");
-        console.error(err);
-      });
-  };
+const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const playerData = {
+        username: username,
+        bio: bio,
+        location: location,
+        main_game: mainGame,
+        game_level: gameLevel
+    };
+
+    try {
+        const response = await axios.post('http://127.0.0.1:8000/api/player-info', playerData, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.status === 200 || response.status === 201) {
+            alert("Data saved successfully!");
+            console.log(response.data);
+        }
+    } catch (error) {
+        console.error("Connection Error:", error.response ? error.response.data : error.message);
+        alert("An error occurred while saving. Make sure the backend server is running.");
+    }
+}
 
   const isFormValid =
     formData.name &&
