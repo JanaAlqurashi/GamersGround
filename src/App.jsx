@@ -6,11 +6,12 @@ import PlayerProfile from "./pages/PlayerProfile";
 import SubmitTournament from "./pages/SubmitTournament";
 import PlayerTournament from "./pages/PlayerTournament";
 import CreateAccount from "./pages/CreateAccount";
-import ScoutproInfo from "./pages/scoutproInfo";
+import ScoutproInfo from "./pages/ScoutproInfo";
 import ScoutProfile from "./pages/ScoutProfile";
 import ChangePassword from "./pages/ChangePassword";
 import TournamentCalendar from "./pages/tournamentCalendar";
 import EditAccount from "./pages/EditAccount";
+import SearchPage from "./pages/SearchPage";
 
 import AddTournament from "./pages/AddTournament";
 function App() {
@@ -30,6 +31,7 @@ function App() {
          <Route path="/tournamentCalendar" element={<TournamentCalendar />} />
          <Route path="/AddTournament" element={<AddTournament />} />
          <Route path="/EditAccount" element={<EditAccount />} />
+         <Route path="/SearchPage" element={<SearchPage />} />
         
       </Routes>
     </BrowserRouter>

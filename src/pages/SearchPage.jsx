@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { BsFillTrophyFill } from "./BsFillTrophyFill";
+import { BsFillTrophyFill } from "react-icons/bs";
 // Standard imports for your assets
 import stats from "../assets/stat.svg";
 import dropdown from "../assets/dropdown.svg"; 

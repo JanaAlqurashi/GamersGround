@@ -7,6 +7,7 @@ import discord from "../assets/discord.svg";
 import insta from "../assets/insta.svg";
 import snap from "../assets/snap.svg";
 import x from "../assets/x.svg";
+import { Link } from "react-router-dom";
 
 // Small reusable components
 
@@ -123,10 +124,10 @@ export default function PlayerProfile() {
           👤
           <span>Profile</span>
         </div>
-        <div className="flex flex-col items-center">
-          🔍
-          <span>Search</span>
-        </div>
+        <Link to="/SearchPage" className="flex flex-col items-center">
+  🔍
+  <span>Search</span>
+</Link>
         <div className="flex flex-col items-center">
           🔔
           <span>Notifications</span>
