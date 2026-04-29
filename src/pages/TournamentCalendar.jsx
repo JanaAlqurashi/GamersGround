@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import TournamentModal from "./TournamentModal";
 import TournamentCalendarSection from "./TournamentCalendarSection";
 import AddTournamentButtonSection from "./AddTournamentButtonSection";
 import UpcomingTournamentsSection from "./UpcomingTournamentsSection";
+import api from "../api";
 
 import arrow from "../assets/arrow.png";
 import calender from "../assets/calendar.png";
@@ -12,31 +13,23 @@ import vector from "../assets/calendar.png";
 function TournamentCalendar() {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+  const [tournaments, setTournaments] = useState([]);
 
-  const [tournaments, setTournaments] = useState([
-    {
-      id: 1,
-      name: "Spring Championship 2025",
-      date: "2025-03-15",
-      time: "10:00 AM",
-      link: "#",
-    },
-    {
-      id: 2,
-      name: "Regional Finals",
-      date: "2025-03-22",
-      time: "Not specified",
-      link: "#",
+  useEffect(() => {
+    api.get("/api/tournaments")
+      .then(res => setTournaments(res.data))
+      .catch(err => console.log(err));
+  }, []);
+
+  const handleSaveTournament = async (newData) => {
+    try {
+      await api.get("/sanctum/csrf-cookie");
+      const res = await api.post("/api/tournaments", newData);
+      setTournaments([res.data, ...tournaments]);
+      setShowModal(false);
+    } catch (error) {
+      console.log(error);
     }
-  ]);
-
-  const handleSaveTournament = (newData) => {
-    const newEntry = {
-      ...newData,
-      id: Date.now(),
-    };
-    setTournaments([newEntry, ...tournaments]);
-    setShowModal(false);
   };
 
   const handleBackClick = () => {

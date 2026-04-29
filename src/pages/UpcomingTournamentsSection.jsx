@@ -1,36 +1,16 @@
-import { useState } from "react";
+import api from "../api";
 
-const initialTournaments = [
-  {
-    id: 1,
-    name: "Spring Championship 2025",
-    date: "March 15, 2025",
-    time: "10:00 AM",
-    link: "https://mytournament.example/link",
-  },
-  {
-    id: 2,
-    name: "Regional Finals",
-    date: "March 22, 2025",
-    time: "Not specified",
-    link: "https://demo.example/sport-event",
-  },
-  {
-    id: 3,
-    name: "Summer League Opening",
-    date: "March 28, 2025",
-    time: "2:30 PM",
-    link: null,
-  },
-];
+function UpcomingTournamentsSection({ tournaments, setTournaments }) {
 
-function UpcomingTournamentsSection() {
-  const [tournaments, setTournaments] = useState(initialTournaments);
-
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this tournament?");
-    if (confirmDelete) {
+    if (!confirmDelete) return;
+
+    try {
+      await api.delete(`/api/tournaments/${id}`);
       setTournaments(tournaments.filter((t) => t.id !== id));
+    } catch (error) {
+      console.log(error);
     }
   };
 
