@@ -55,8 +55,9 @@ export const PlayerTournament = () => {
 
 }, []);
 return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-6">
-      <div className="w-[375px] bg-[#eaf1ff] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden border border-white/10">
+     <div className="min-h-screen flex items-center justify-center bg-black p-6">
+  <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
+
         <PlayerProfileTop />
         {/* TOURNAMENT LIST */}
         <div className="w-full px-4 mt-4 flex flex-col gap-4">
@@ -111,7 +112,7 @@ return (
 
           <button
            onClick={() => navigate("/submitTournament")}
-            className="w-full bg-[#0b5ed7] text-white py-3 rounded-lg"
+            className="w-full h-14 rounded-2xl flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md hover:scale-[1.02] active:scale-95 text-white text-lg transition-transform duration-200"
           >
             Submit New Tournament
           </button>

@@ -1,29 +1,15 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Avatar from "../assets/player.png";
 import Arrow from "../assets/Arrow.png";
 import MaleIcon from "../assets/male.png";
 import FemaleIcon from "../assets/female.png";
 import SubmitIcon from "../assets/right.png";
+import api from "../api/";
 
 function PlayerProfInfo() {
   const [ageError, setAgeError] = useState("");
   const navigate = useNavigate();
-
-const handleAgeChange = (value) => {
-  const today = new Date();
-  const birthDate = new Date(value);
-  const age = today.getFullYear() - birthDate.getFullYear();
-
-  if (age < 10 || age > 99) {
-    setAgeError("Age must be between 10 and 99");
-  } else {
-    setAgeError("");
-  }
-
-  setFormData((prev) => ({ ...prev, age: value }));
-};
 
   const [formData, setFormData] = useState({
     name: "",
@@ -32,8 +18,21 @@ const handleAgeChange = (value) => {
     gender: "",
   });
 
-  // NEW: profile image state
   const [profileImage, setProfileImage] = useState(null);
+
+  const handleAgeChange = (value) => {
+    const today = new Date();
+    const birthDate = new Date(value);
+    const age = today.getFullYear() - birthDate.getFullYear();
+
+    if (age < 10 || age > 99) {
+      setAgeError("Age must be between 10 and 99");
+    } else {
+      setAgeError("");
+    }
+
+    setFormData((prev) => ({ ...prev, age: value }));
+  };
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -43,7 +42,6 @@ const handleAgeChange = (value) => {
     setFormData((prev) => ({ ...prev, gender }));
   };
 
-  //  NEW: handle image upload
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -51,52 +49,52 @@ const handleAgeChange = (value) => {
       setProfileImage(imageUrl);
     }
   };
-  useEffect(() => {
-    axios.get('http://127.0.0.1:8000/api/player-profile')
-      .then((res) => {
-        setFormData(res.data);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }, []);
 
- const handleSubmit = (e) => {
-    if (e) e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
     
-    axios.put('http://127.0.0.1:8000/api/player-profile', formData)
-      .then((res) => {
-        alert("Success!");
-        navigate("/PlayerProfile");
-      })
-      .catch((err) => {
-        alert("Error!");
-        console.error(err);
+    const birthDate = new Date(formData.age);
+    const age = new Date().getFullYear() - birthDate.getFullYear();
+
+    try {
+      await api.post('/api/player-profile', {
+        name: formData.name,
+        age: age,                // ✅ رقم مو تاريخ
+        game: formData.mainGame, // ✅ game مو mainGame
+        gender: formData.gender,
+        
       });
+
+      alert("Success!");
+      navigate("/PlayerProfile");
+    } catch (err) {
+      alert("Error!");
+      alert(err.response?.data?.message || "Error");
+      console.error(err);
+    }
   };
 
   const isFormValid =
     formData.name &&
     formData.age &&
     formData.mainGame &&
-    formData.gender;
+    formData.gender &&
+    !ageError;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-6">
-      <div className="w-[375px] bg-[#eaf1ff] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden border border-white/10">
+    <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="w-[375px] h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
 
         {/* Header */}
-        <header className="relative h-56 bg-gradient-to-br from-[#0a2a4a] to-[#06192c] flex flex-col items-center justify-center">
+        <header className="relative h-56 bg-gradient-to-r from-blue-900 to-[#08223E] flex flex-col items-center justify-center rounded-[12px] shadow-[0px_8px_24px_#00000040]">
           <button className="absolute top-5 left-5 opacity-80 hover:opacity-100 transition">
             <img src={Arrow} alt="Back" className="w-5" />
           </button>
 
           <h1 className="text-white text-xl font-semibold">Player Profile</h1>
 
-          {/* UPDATED AVATAR SECTION */}
           <div className="mt-5 flex flex-col items-center">
-            
-            {/* Hidden file input */}
             <input
               type="file"
               accept="image/*"
@@ -105,7 +103,6 @@ const handleAgeChange = (value) => {
               onChange={handleImageChange}
             />
 
-            {/* Clickable avatar */}
             <label
               htmlFor="profileUpload"
               className="w-28 h-28 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 shadow-lg cursor-pointer hover:scale-105 transition"
@@ -152,20 +149,18 @@ const handleAgeChange = (value) => {
             <label className="text-sm text-gray-700">
               Age <span className="text-red-500">*</span>
             </label>
-           <input
+            <input
               type="date"
-             value={formData.age}
-             onChange={(e) => handleAgeChange(e.target.value)}
-             className={`w-full h-12 mt-1 px-4 rounded-xl border ${
-             ageError ? "border-red-500" : "border-gray-300"
-            } focus:ring-2 focus:ring-blue-400 outline-none transition`}
-               required
-              />
-              {ageError && (
-                 <p className="text-red-500 text-xs mt-1">
-                 {ageError}
-                </p>
-              )}
+              value={formData.age}
+              onChange={(e) => handleAgeChange(e.target.value)}
+              className={`w-full h-12 mt-1 px-4 rounded-xl border ${
+                ageError ? "border-red-500" : "border-gray-300"
+              } focus:ring-2 focus:ring-blue-400 outline-none transition`}
+              required
+            />
+            {ageError && (
+              <p className="text-red-500 text-xs mt-1">{ageError}</p>
+            )}
           </div>
 
           {/* Main Game */}
@@ -180,7 +175,6 @@ const handleAgeChange = (value) => {
               required
             >
               <option value="">Choose your game</option>
-
               <option value="counter-strike-2">Counter-Strike 2</option>
               <option value="call-of-duty-warzone">Call of Duty: Warzone</option>
               <option value="overwatch-2">Overwatch 2</option>

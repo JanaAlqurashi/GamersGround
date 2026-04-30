@@ -1,18 +1,16 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8000", // رابط Laravel
-  withCredentials: true, // مهم جدًا لـ Sanctum
+  baseURL: "http://localhost:8000",
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
-export async function getCsrfToken() {
-  const response = await api.get("http://localhost:8000/sanctum/csrf-cookie");
-  return response.data;
-}
-
-export async function getUser() {
-  const response = await api.get("http://localhost:8000/api/user");
-  return response.data;
-}
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
 
 export default api;

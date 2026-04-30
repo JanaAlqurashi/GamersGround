@@ -4,82 +4,78 @@ import TournamentVideosSection from "./TournamentVideosSection";
 import { UploadCertificateSection } from "./UploadCertificateSection";
 import SaveIcone from "../assets/SaveIcone.png";
 import Arrow from "../assets/Arrow.png";
+import api from "../api/";
+
 
 export const SubmitTournament = () => {
 
   const [placement, setPlacement] = useState(null);
   const [rank, setRank] = useState("");
-
   const [certificateInfo, setCertificateInfo] = useState(null);
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  
-  const certificateType = (() => {
-    if (placement === "no") return "Participation Certificate";
+const certificateType = (() => {
+  if (placement === "no") return "Participation Certificate";
 
-    if (placement === "yes") {
-      if (rank === "1") return "Achievement Certificate";
-      if (rank === "2" || rank === "3") return "Participation Certificate";
-    }
+  if (placement === "yes") {
+    if (rank === "1ST") return "Achievement Certificate";
+    if (rank === "2ND" || rank === "3RD") return "Participation Certificate";
+  }
 
-    return "";
-  })();
+  return "";
+})();
 
-  const handlePlacement = (value) => {
-    setPlacement(value);
+const handlePlacement = (value) => {
+  setPlacement(value);
 
-    if (value === "no") {
-      setRank("");
-    }
-  };
+  if (value === "no") {
+    setRank("");
+  }
+};
 
-  const handleRankChange = (value) => {
-    setRank(value);
-  };
+const handleRankChange = (value) => {
+  setRank(value);
+};
 
-  const handleUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+const handleUpload = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
 
-    setFileName(file.name);
-    setFileSize((file.size / 1024).toFixed(2) + " KB");
-    setIsLoading(true);
+  setFileName(file.name);
+  setFileSize((file.size / 1024).toFixed(2) + " KB");
+  setIsLoading(true);
 
-    const formData = new FormData();
-    formData.append("file", file);
+  const formData = new FormData();
+  formData.append("image", file);
+  formData.append("rank", rank);
 
-    try {
-      const res = await fetch("http://localhost:5000/ocr", {
-        method: "POST",
-        body: formData
-      });
+  try {
+    const res = await api.post("/api/AI", formData);
 
-      const data = await res.json();
+    const data = res.data;
 
-      if (data.certificateType !== certificateType) {
-        alert("Wrong certificate type uploaded");
-        setIsLoading(false);
-        return;
-      }
+    setCertificateInfo({
+      certificateType: data?.data?.certificateType ?? null,
+      tournamentName: data?.data?.tournamentName ?? null,
+      tournamentdate: data?.data?.tournamentdate ?? null,
+    });
 
-      setCertificateInfo(data);
-
-    } catch (err) {
-      console.error(err);
-      alert("Upload failed");
-    }
-
+  } catch (err) {
+    console.log("ERROR FULL:", err.response?.data);
+    console.log("STATUS:", err.response?.status);
+    console.log("ERROR OBJECT:", err);
+  } finally {
     setIsLoading(false);
-  };
+  }
+};
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center bg-white border-2 border-[#ced4da]">
+          <div className="min-h-screen flex items-center justify-center bg-black p-6">
+  <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
 
-      <div className="w-[375px]">
-
-        <header className="h-[60px] flex items-center bg-[#08223e] rounded-[15px] px-4">
+        <header className="w-full h-[60px] flex items-center justify-between px-4 bg-gradient-to-r from-blue-900 to-[#08223E] text-white text-lg font-medium shadow rounded-[10px]">
     
              <button>
             <img src={Arrow} alt="Back arrow" className="w-5 h-5" />
@@ -112,9 +108,9 @@ export const SubmitTournament = () => {
 
           <TournamentVideosSection />
 
-            <button className="mt-[17px] w-full h-11 flex justify-center items-center gap-2 bg-[#094379] rounded-lg shadow-md max-w-md">
+            <button className="w-full h-14 rounded-2xl flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md hover:scale-[1.02] active:scale-95 transition-transform duration-200">
               <img className="w-[12px]" alt="Save" src={SaveIcone} />
-              <div className="text-white text-sm">
+              <div className="text-white text-lg">
                 Submit Tournament Details
               </div>
             </button>
