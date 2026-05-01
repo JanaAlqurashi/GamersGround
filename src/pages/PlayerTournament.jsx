@@ -112,11 +112,7 @@ return (
 
           <button
            onClick={() => navigate("/submitTournament")}
-<<<<<<< HEAD
-            className="w-full bg-gradient-to-r from-blue-900 to-[#08223E] text-white py-3 rounded-lg"
-=======
             className="w-full h-14 rounded-2xl flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md hover:scale-[1.02] active:scale-95 text-white text-lg transition-transform duration-200"
->>>>>>> 6879fbdc053534193591147ca41198097069ea97
           >
             Submit New Tournament
           </button>

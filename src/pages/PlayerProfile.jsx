@@ -8,6 +8,7 @@ import insta from "../assets/insta.svg";
 import snap from "../assets/snap.svg";
 import x from "../assets/x.svg";
 import { Link } from "react-router-dom";
+import Navbar from "./Navbar"
 
 // Small reusable components
 
@@ -119,24 +120,7 @@ export default function PlayerProfile() {
       </section>
 
       {/* Bottom navigation */}
-      <nav className="border-t py-3 px-6 flex justify-between text-xs text-neutral-600">
-        <div className="flex flex-col items-center">
-          👤
-          <span>Profile</span>
-        </div>
-        <Link to="/SearchPage" className="flex flex-col items-center">
-  🔍
-  <span>Search</span>
-</Link>
-        <div className="flex flex-col items-center">
-          🔔
-          <span>Notifications</span>
-        </div>
-        <div className="flex flex-col items-center">
-          <img src={statsIcon} alt="stats" className="w-6 h-6" />
-          <span>Statistics</span>
-        </div>
-      </nav>
+       <Navbar />
 
     </div>
     </div>

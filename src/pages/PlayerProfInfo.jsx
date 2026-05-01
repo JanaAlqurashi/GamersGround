@@ -83,19 +83,11 @@ function PlayerProfInfo() {
     !ageError;
 
   return (
-<<<<<<< HEAD
-    <div className="min-h-screen bg-gradient-to-r from-blue-900 to-[#08223E] flex items-center justify-center p-6">
-      <div className="w-[375px] bg-[#eaf1ff] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden border border-white/10">
-
-        {/* Header */}
-        <header className="relative h-56 bg-gradient-to-r from-blue-900 to-[#08223E] flex flex-col items-center justify-center">
-=======
     <div className="min-h-screen flex items-center justify-center bg-black">
       <div className="w-[375px] h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
 
         {/* Header */}
         <header className="relative h-56 bg-gradient-to-r from-blue-900 to-[#08223E] flex flex-col items-center justify-center rounded-[12px] shadow-[0px_8px_24px_#00000040]">
->>>>>>> 6879fbdc053534193591147ca41198097069ea97
           <button className="absolute top-5 left-5 opacity-80 hover:opacity-100 transition">
             <img src={Arrow} alt="Back" className="w-5" />
           </button>

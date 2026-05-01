@@ -108,11 +108,7 @@ const handleUpload = async (e) => {
 
           <TournamentVideosSection />
 
-<<<<<<< HEAD
-            <button className="mt-[17px] w-full h-11 flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md">
-=======
             <button className="w-full h-14 rounded-2xl flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md hover:scale-[1.02] active:scale-95 transition-transform duration-200">
->>>>>>> 6879fbdc053534193591147ca41198097069ea97
               <img className="w-[12px]" alt="Save" src={SaveIcone} />
               <div className="text-white text-lg">
                 Submit Tournament Details

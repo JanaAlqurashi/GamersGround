@@ -12,6 +12,7 @@ import ChangePassword from "./pages/ChangePassword";
 import TournamentCalendar from "./pages/tournamentCalendar";
 import EditAccount from "./pages/EditAccount";
 import SearchPage from "./pages/SearchPage";
+import Notification from "./pages/Notification";
 
 import AddTournament from "./pages/AddTournament";
 function App() {
@@ -32,7 +33,7 @@ function App() {
          <Route path="/AddTournament" element={<AddTournament />} />
          <Route path="/EditAccount" element={<EditAccount />} />
          <Route path="/SearchPage" element={<SearchPage />} />
-        
+        <Route path="/Notification" element={<Notification />} />
       </Routes>
     </BrowserRouter>
   );
