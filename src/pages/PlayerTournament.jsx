@@ -111,7 +111,7 @@ return (
 
           <button
            onClick={() => navigate("/submitTournament")}
-            className="w-full bg-[#0b5ed7] text-white py-3 rounded-lg"
+            className="w-full bg-gradient-to-r from-blue-900 to-[#08223E] text-white py-3 rounded-lg"
           >
             Submit New Tournament
           </button>

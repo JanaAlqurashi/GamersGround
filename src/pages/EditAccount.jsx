@@ -1,11 +1,20 @@
 import React, { useState } from "react";
-import arrow from "../assets/arrow.svg"
+import arrow from "../assets/Arrow.png"
 import discordIcon from "../assets/discord.svg";
 import profilepic from "../assets/profile.png";
 import xIcon from "../assets/x.svg";
 import instagramIcon from "../assets/insta.svg";
+import { useNavigate } from "react-router-dom";
 
 function EditAccount(){
+
+  const navigate = useNavigate();
+
+  const handleBackClick = () => {
+    console.log("Navigate to profile");
+    navigate("/PlayerProfile");
+  };
+
   const [formData, setFormData] = useState({
     name: "Player Anderson",
     email: "player@email.com",
@@ -35,7 +44,7 @@ function EditAccount(){
         className="w-[375px] bg-white shadow-xl min-h-screen border border-gray-200"
       >
         <header className="flex items-center gap-10 bg-[#08223e] p-5 text-white">
-          <button type="button">
+          <button onClick={handleBackClick} type="button">
             <img src={arrow} alt="Back" className="w-5" />
           </button>
           <h1 className="text-lg font-normal">Edit Account</h1>
@@ -129,7 +138,7 @@ function EditAccount(){
         <div className="p-5 bg-white">
           <button
             type="submit"
-            className="w-full py-4 bg-[#094379] text-white text-base rounded-lg"
+            className="w-full py-4 bg-gradient-to-r from-blue-900 to-[#08223E] text-white text-base rounded-lg"
           >
             
             Save Changes

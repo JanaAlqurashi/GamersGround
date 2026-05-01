@@ -185,7 +185,7 @@ function ScoutproInfo() {
           type="submit"
           onClick={handleSubmit}
           className="w-full h-14 
-bg-gradient-to-r from-blue-700 to-blue-900 
+bg-gradient-to-r from-blue-900 to-[#08223E] 
 text-white rounded-2xl 
 flex items-center justify-center gap-2 
 shadow-lg 

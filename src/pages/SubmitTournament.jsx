@@ -112,7 +112,7 @@ export const SubmitTournament = () => {
 
           <TournamentVideosSection />
 
-            <button className="mt-[17px] w-full h-11 flex justify-center items-center gap-2 bg-[#094379] rounded-lg shadow-md max-w-md">
+            <button className="mt-[17px] w-full h-11 flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md">
               <img className="w-[12px]" alt="Save" src={SaveIcone} />
               <div className="text-white text-sm">
                 Submit Tournament Details
