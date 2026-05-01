@@ -7,7 +7,6 @@ import eyeIcon from "../assets/eye.png";
 import gamersground from "../assets/gamersground.png";
 import Arrow from "../assets/arrow.png";
 import { useNavigate } from "react-router-dom";
-import CreateAccountButtonSection from "./CreateAccountButtonSection";
 
 function CreateAccount() {
   const [selectedAccountType, setSelectedAccountType] = useState("");
@@ -15,10 +14,24 @@ function CreateAccount() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  
 
   const navigate = useNavigate();
 
-  const passwordRequirements = [
+  const goBack = () => {
+     if (window.history.length > 1) {
+        navigate(-1); 
+    } else {
+        navigate("/"); 
+  }
+};
+
+    const handleLoginClick = () => {
+    console.log("Navigate to login");
+    navigate("/Login");
+  };
+
+ const passwordRequirements = [
     { id: 1, text: "At least 8 characters", met: password.length >= 8 },
     { id: 2, text: "Contains at least one number", met: /\d/.test(password) },
   ];
@@ -28,17 +41,14 @@ const submit = async (e) => {
   console.log("submit fired ✅");
 
   try {
-    await api.get("http://localhost:8000/sanctum/csrf-cookie");
-
     const res = await api.post("http://localhost:8000/api/register", {
       email: email,
       password: password,
       type: selectedAccountType,
     });
 
-    console.log(res.data);
+    localStorage.setItem('token', res.data.token);
 
-    // same logic after registration
     if (selectedAccountType === "player") {
       navigate("/PlayerProfInfo");
     } else if (selectedAccountType === "scout") {
@@ -47,8 +57,10 @@ const submit = async (e) => {
       alert("Please select an account type");
     }
   } catch (error) {
-    console.log(error.response.data); // 🔥 هذا أهم سطر
-  }
+  console.log("FULL ERROR:", error);
+
+  alert(error.response?.data?.message || "Error");
+}
 };
 
   return (
@@ -57,8 +69,10 @@ const submit = async (e) => {
       className="flex flex-col items-center bg-[#e3ecff] border-2 border-neutral-300 rounded-xl w-[375px] mx-auto"
     >
       {/* Header */}
-      <header className="w-full h-[61px] flex items-center bg-[#08223e] rounded-t-xl px-4 shadow-md">
-        <img src={Arrow} alt="Back arrow" className="w-5 h-5" />
+      <header className="w-full h-[61px] flex items-center bg-gradient-to-r from-blue-900 to-[#08223E] rounded-[10px] px-4 shadow-md">
+        <button onClick={goBack} >
+        <img src={Arrow} alt="Back arrow" className="w-5 h-5 " />
+        </button  >
         <h1 className="text-white text-lg ml-24">Create Account</h1>
       </header>
 
@@ -144,7 +158,7 @@ const submit = async (e) => {
           {["player", "scout"].map((type) => (
             <label
               key={type}
-              className={`flex items-center gap-4 p-3 rounded-xl border-2 cursor-pointer transition
+              className={`flex items-center gap-4 p-3 rounded-xl border-2 cursor-pointer transition mt-1
               ${
                 selectedAccountType === type
                   ? "border-[#1d5673] bg-[#f0f7fb]"
@@ -160,7 +174,7 @@ const submit = async (e) => {
                 className="hidden"
               />
 
-              <div className="w-12 h-12 flex items-center justify-center bg-[#094379] rounded-lg shadow-sm">
+              <div className="w-12 h-12 flex items-center justify-center bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-sm">
                 <img
                   src={type === "player" ? playerIcon : scoutIcon}
                   alt={`${type} icon`}
@@ -197,13 +211,29 @@ const submit = async (e) => {
       {/* Submit Button */}
       <button
         type="submit"
-        className="w-[327px] h-14 bg-[#094379] text-white rounded-xl mt-6 text-base font-medium"
+        className=" w-[330px] h-[60px] mt-6  flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-900 to-[#08223E] text-white shadow-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95"
       >
         Create Account
       </button>
 
       {/* Login section */}
-      <CreateAccountButtonSection />
+
+     <div className="flex flex-col items-center mt-4 gap-1">
+      <p className="text-sm text-neutral-600 text-center">
+        Already have an account?
+      </p>
+      <button 
+       onClick={handleLoginClick}
+        type="button"
+        className="text-base font-medium text-neutral-900 underline"
+        aria-label="Log in to your account"
+        
+      >
+        
+        Log in
+      </button>
+    </div>
+
     </form>
   );
 }

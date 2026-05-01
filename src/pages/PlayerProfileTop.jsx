@@ -41,7 +41,7 @@ const PlayerProfileTop = () => {
     <div className="w-full">
 
       {/* HEADER */}
-      <header className="w-full h-[60px] flex items-center justify-between px-4 bg-[#08223e] text-white text-lg font-medium shadow">
+      <header className="w-full h-[60px] flex items-center justify-between px-4 bg-gradient-to-r from-blue-900 to-[#08223E] text-white text-lg font-medium shadow rounded-[10px]">
         <div></div>
         <span>Player Profile</span>
         <div className="flex gap-3">
@@ -65,7 +65,7 @@ const PlayerProfileTop = () => {
           className="absolute top-2 right-4 hover:scale-110 transition"
           onClick={handleEditClick}
         >
-          <img src={editIcon} alt="Edit" className="w-5" />
+          <img src={editIcon} alt="Edit" className="w-4 mt-2" />
         </button>
 
         {/* PLAYER IMAGE */}

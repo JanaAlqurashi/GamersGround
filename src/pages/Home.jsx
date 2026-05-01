@@ -29,14 +29,14 @@ function Home(){
  
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-black">
-      
-      <div className="inline-flex flex-col min-h-screen items-start relative bg-white border-2 border-solid border-[#ced4da]">
+   <div className="min-h-screen flex items-center justify-center bg-black">
+   <div className="w-[375px] h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
+
         <div className="relative w-[375px] min-h-screen border-0 border-none">
           <main className="w-[375px] min-h-screen flex flex-col bg-white border-0 border-none">
             
             <header className="ml-[11px] w-[353px] h-[204px] relative mt-[13px]">
-              <div className="absolute top-[-13px] left-[-11px] w-[375px] h-[229px] bg-[#e3ecff] rounded-[20px] shadow-[0px_8px_24px_#00000040] blur-[2px]" />
+              <div className="absolute top-[-13px] left-[-11px] w-[375px] h-[229px] bg-[#e3ecff] rounded-[12px] shadow-[0px_8px_24px_#00000040] blur-[2px]" />
               
               <img
                 className="absolute top-[18px] left-[46px] w-[259px] h-[138px]"
@@ -73,14 +73,14 @@ function Home(){
                   </div>
                 </div>
 
-                <button
-                  className="ml-[26px] w-[275px] h-[52px] flex bg-[#094379] rounded-xl shadow-boton cursor-pointer transition-opacity hover:opacity-90 items-center justify-center text-white"
-                  onClick={handleLoginClick}
-                  onMouseEnter={() => setIsLoginHovered(true)}
-                  onMouseLeave={() => setIsLoginHovered(false)}
-                >
-                  Continue to Login
-                </button>
+               <button
+                            onClick={handleLoginClick}
+                           className="ml-[26px] w-[275px] h-[52px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-900 to-[#08223E] text-white shadow-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95"
+                             onMouseEnter={() => setIsLoginHovered(true)}
+                             onMouseLeave={() => setIsLoginHovered(false)}
+                         >
+                             Continue to Login
+                         </button>
               </article>
 
               <article className="ml-6 w-[327px] h-[189px] mt-[20px] flex">
@@ -107,7 +107,7 @@ function Home(){
                   </div>
 
                   <button
-                    className="ml-[26px] w-[275px] h-[52px] flex bg-[#094379] rounded-xl shadow-boton cursor-pointer transition-opacity hover:opacity-90 items-center justify-center text-white"
+                    className="ml-[26px] w-[275px] h-[52px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-900 to-[#08223E] text-white shadow-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95"
                     onClick={handleCreateAccountClick}
                     onMouseEnter={() => setIsCreateAccountHovered(true)}
                     onMouseLeave={() => setIsCreateAccountHovered(false)}

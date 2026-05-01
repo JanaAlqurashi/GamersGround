@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 // Small reusable components
 
 const SectionTitle = ({ children }) => (
+  
   <h2 className="text-lg font-semibold text-neutral-900 mb-4">
     {children}
   </h2>
@@ -44,9 +45,8 @@ const TrophyCard = ({ icon, title, subtitle, count }) => (
 
 export default function PlayerProfile() {
   return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-6">
-      <div className="w-[375px] bg-[#eaf1ff] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden border border-white/10">
-      
+     <div className="min-h-screen flex items-center justify-center bg-black p-6">
+  <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
       <PlayerProfileTop/>
 
       {/* Player info */}
