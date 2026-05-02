@@ -53,12 +53,15 @@ export const CertificateInformationSection = ({
           <select
             className="w-full border rounded-lg p-2"
             value={rank}
-            onChange={(e) => handleRankChange(e.target.value)}
+            onChange={(e) => {
+              handleRankChange(e.target.value);
+              handlePlacement("yes");
+            }}
           >
             <option value="">Choose rank</option>
-            <option value="1">1st</option>
-            <option value="2">2nd</option>
-            <option value="3">3rd</option>
+            <option value="1ST">1ST</option>
+            <option value="2ND">2ND</option>
+            <option value="3RD">3RD</option>
           </select>
 
         </div>

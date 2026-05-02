@@ -3,12 +3,14 @@ import dots from "../assets/dots.svg";
 import PlayerProfileTop from "./PlayerProfileTop"
 import propic from "../assets/profile.png";
 import statsIcon from "../assets/stat.svg";
-import discord from "../assets/discord.svg";
 import insta from "../assets/insta.svg";
-import snap from "../assets/snap.svg";
+import snap from "../assets/snapchat.png";
 import x from "../assets/x.svg";
+import game from "../assets/game.png";
+import conemail from "../assets/conemail.png";
+import age from "../assets/age.png";
+import discord from "../assets/discord.png";
 
-// Small reusable components
 
 const SectionTitle = ({ children }) => (
   
@@ -46,16 +48,17 @@ export default function PlayerProfile() {
   return (
      <div className="min-h-screen flex items-center justify-center bg-black p-6">
   <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
+    
       <PlayerProfileTop/>
 
       {/* Player info */}
       <section className="bg-neutral-50 px-4 py-5 space-y-3">
-        <div className="text-sm text-neutral-700">🎮 Main Game: Valorant</div>
-        <div className="text-sm text-neutral-700">📅 Age: 24</div>
-        <div className="text-sm text-neutral-700">📧 player@email.com</div>
+        <div className="text-sm text-neutral-700"><img src={game} alt="game" className="inline w-4 h-4" /> Main Game: Valorant</div>
+        <div className="text-sm text-neutral-700"><img src={age} alt="age" className="inline w-4 h-4" /> Age: 24</div>
+        <div className="text-sm text-neutral-700"><img src={conemail} alt="email" className="inline w-5 h-4" /> Contact Email:</div>
       </section>
 
-      {/* Social media */}
+  
       <section className="px-4 py-6">
         <SectionTitle>Social Media</SectionTitle>
 
@@ -74,7 +77,6 @@ export default function PlayerProfile() {
         </div>
       </section>
 
-      {/* Tournament participation */}
       <section className="bg-neutral-50 px-4 py-6">
         <div className="bg-blue-50 border rounded-lg p-6 text-center">
           <h3 className="text-lg font-medium">Tournament Participation</h3>
@@ -83,7 +85,6 @@ export default function PlayerProfile() {
         </div>
       </section>
 
-      {/* Achievements */}
       <section className="px-4 py-6 space-y-4">
         <SectionTitle>Achievements</SectionTitle>
 
@@ -107,7 +108,7 @@ export default function PlayerProfile() {
         />
       </section>
 
-      {/* Performance stats */}
+      
       <section className="bg-neutral-50 px-4 py-6">
         <SectionTitle>Performance Stats</SectionTitle>
 
@@ -117,7 +118,7 @@ export default function PlayerProfile() {
         </div>
       </section>
 
-      {/* Bottom navigation */}
+    
       <nav className="border-t py-3 px-6 flex justify-between text-xs text-neutral-600">
         <div className="flex flex-col items-center">
           👤
