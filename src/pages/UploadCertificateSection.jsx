@@ -8,18 +8,17 @@ export const UploadCertificateSection = ({
   fileName,
   fileSize,
   isLoading
+
 }) => {
   const fileInputRef = useRef(null);
 
   return (
     <div className="bg-neutral-100 p-6 rounded-2xl shadow-md max-w-md">
 
-      {/* Title */}
       <h2 className="text-xl font-semibold mb-4">
         Upload Certificate
       </h2>
 
-      {/* Upload Box */}
       <div
         onClick={() => fileInputRef.current.click()}
         className="border-2 border-dashed border-neutral-300 rounded-xl p-8 text-center cursor-pointer hover:bg-neutral-50 transition"
@@ -35,7 +34,7 @@ export const UploadCertificateSection = ({
         </p>
 
         <p className="text-sm text-neutral-500 mt-1">
-          PDF or Image (Max 10MB)
+          PDF or Image 
         </p>
 
         <input
@@ -81,11 +80,11 @@ export const UploadCertificateSection = ({
           <h3 className="font-semibold mb-2">
             Certificate Information
           </h3>
-
+    
           <div className="text-sm text-neutral-700 space-y-1">
-            <p><strong>Title:</strong> {certificateInfo.title}</p>
-            <p><strong>Tournament:</strong> {certificateInfo.tournament}</p>
-            <p><strong>Date:</strong> {certificateInfo.date}</p>
+            <p><strong>Title:</strong> {certificateInfo.certificateType}</p>
+            <p><strong>Tournament:</strong> {certificateInfo.tournamentName}</p>
+            <p><strong>Date:</strong> {certificateInfo.tournamentdate}</p>
             <p><strong>Rank:</strong> {certificateInfo.rank}</p>
           </div>
 

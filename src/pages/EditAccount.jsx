@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import arrow from "../assets/Arrow.png"
-import discordIcon from "../assets/discord.svg";
+import arrow from "../assets/arrow.svg"
+import discordIcon from "../assets/discord.png";
 import profilepic from "../assets/profile.png";
 import xIcon from "../assets/x.svg";
 import instagramIcon from "../assets/insta.svg";

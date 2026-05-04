@@ -60,13 +60,12 @@ function PlayerProfInfo() {
     try {
       await api.post('/api/player-profile', {
         name: formData.name,
-        age: age,                // ✅ رقم مو تاريخ
-        game: formData.mainGame, // ✅ game مو mainGame
+        age: age,                
+        game: formData.mainGame, 
         gender: formData.gender,
         
       });
 
-      alert("Success!");
       navigate("/PlayerProfile");
     } catch (err) {
       alert("Error!");
@@ -144,7 +143,6 @@ function PlayerProfInfo() {
             />
           </div>
 
-          {/* Age */}
           <div>
             <label className="text-sm text-gray-700">
               Age <span className="text-red-500">*</span>
@@ -163,7 +161,7 @@ function PlayerProfInfo() {
             )}
           </div>
 
-          {/* Main Game */}
+       
           <div>
             <label className="text-sm text-gray-700">
               Main Game <span className="text-red-500">*</span>
@@ -192,7 +190,7 @@ function PlayerProfInfo() {
             </select>
           </div>
 
-          {/* Gender */}
+         
           <div>
             <label className="text-sm text-gray-700">
               Gender <span className="text-red-500">*</span>
@@ -227,7 +225,7 @@ function PlayerProfInfo() {
             </div>
           </div>
 
-          {/* Submit */}
+      
           <button
             onClick={handleSubmit}
             disabled={!isFormValid}

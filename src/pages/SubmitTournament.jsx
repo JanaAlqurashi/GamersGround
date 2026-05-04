@@ -8,13 +8,13 @@ import api from "../api/";
 
 
 export const SubmitTournament = () => {
-
-  const [placement, setPlacement] = useState(null);
+  const [placement, setPlacement] = useState();
   const [rank, setRank] = useState("");
   const [certificateInfo, setCertificateInfo] = useState(null);
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isCertificateType, setisCertificateType] = useState("");
 
 const certificateType = (() => {
   if (placement === "no") return "Participation Certificate";
@@ -23,15 +23,29 @@ const certificateType = (() => {
     if (rank === "1ST") return "Achievement Certificate";
     if (rank === "2ND" || rank === "3RD") return "Participation Certificate";
   }
-
-  return "";
 })();
+
+const isFormValid = (() => {
+  
+    if (!placement) return false;
+
+    if (placement === "yes" && !rank) return false;
+
+    if (!certificateInfo) return false;
+    
+   if (certificateInfo?.certificateType !== certificateType) {
+     alert("Certificate type mismatch!");
+      return false;
+    }
+     return true;
+})();
+
 
 const handlePlacement = (value) => {
   setPlacement(value);
 
   if (value === "no") {
-    setRank("");
+    setRank(""); 
   }
 };
 
@@ -40,32 +54,28 @@ const handleRankChange = (value) => {
 };
 
 const handleUpload = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
+  const image = e.target.files[0];
+  if (!image) return;
 
-  setFileName(file.name);
-  setFileSize((file.size / 1024).toFixed(2) + " KB");
+  setFileName(image.name);
+  setFileSize((image.size / 1024).toFixed(2) + " KB");
   setIsLoading(true);
 
   const formData = new FormData();
-  formData.append("image", file);
+  formData.append("image", image);
   formData.append("rank", rank);
 
   try {
     const res = await api.post("/api/AI", formData);
 
-    const data = res.data;
 
-    setCertificateInfo({
-      certificateType: data?.data?.certificateType ?? null,
-      tournamentName: data?.data?.tournamentName ?? null,
-      tournamentdate: data?.data?.tournamentdate ?? null,
-    });
+   setCertificateInfo(res.data);
 
   } catch (err) {
     console.log("ERROR FULL:", err.response?.data);
     console.log("STATUS:", err.response?.status);
     console.log("ERROR OBJECT:", err);
+    alert("Upload failed! Please try again.");
   } finally {
     setIsLoading(false);
   }
@@ -96,7 +106,7 @@ const handleUpload = async (e) => {
             handlePlacement={handlePlacement}
             handleRankChange={handleRankChange}
           />
-
+       
           <UploadCertificateSection
             certificateType={certificateType}
             handleUpload={handleUpload}
@@ -108,10 +118,18 @@ const handleUpload = async (e) => {
 
           <TournamentVideosSection />
 
-            <button className="w-full h-14 rounded-2xl flex justify-center items-center gap-2 bg-gradient-to-r from-blue-900 to-[#08223E] rounded-lg shadow-md max-w-md hover:scale-[1.02] active:scale-95 transition-transform duration-200">
-              <img className="w-[12px]" alt="Save" src={SaveIcone} />
-              <div className="text-white text-lg">
-                Submit Tournament Details
+            <button
+                disabled={!isFormValid}
+                className={`w-full h-14 rounded-2xl flex justify-center items-center gap-2 
+              ${isFormValid 
+                 ? "bg-gradient-to-r from-blue-900 to-[#08223E] hover:scale-[1.02]" 
+                : "bg-gray-400 cursor-not-allowed"}
+                  transition-transform duration-200`}
+>
+              
+                <img className="w-[12px]" alt="Save" src={SaveIcone} />
+                <div className="text-white text-lg">
+               Submit Tournament Details
               </div>
             </button>
 
