@@ -2,63 +2,49 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PlayerProfileTop from "./PlayerProfileTop";
-
+import api from "../api";
 
 export const PlayerTournament = () => {
 
   const navigate = useNavigate();
 
-  const [player, setPlayer] = useState(null);
+  
   const [tournaments, setTournaments] = useState([]);
+  const [playerInfo, setPlayerInfo] = useState(null);
 
- // useEffect(() => {
 
-  //  fetch("/api/player")
-    //  .then(res => res.json())
-     // .then(data => setPlayer(data));
+useEffect(() => {
 
-   // fetch("/api/tournaments")
-     // .then(res => res.json())
-     // .then(data => setTournaments(data));
-
- // }, []);
-
- useEffect(() => {
-
-  setPlayer({
-    name: "Player Name",
-    role: "Gamer",
-    avatar: "/src/assets/Arrow.png",
-    followers: 120
-  });
-
-  setTournaments([]);
-
-  setTournaments([
-    {
-      id: 1,
-      certificateType: "Gold Certificate",
-      tournamentName: "PUBG Championship",
-      rank: 1,
-      date: "2025-02-10",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4"
+  fetch("http://127.0.0.1:8000/api/player-profile", {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+      Accept: "application/json",
     },
-    {
-      id: 2,
-      certificateType: "Silver Certificate",
-      tournamentName: "Free Fire Tournament",
-      rank: 2,
-      date: "2025-01-20",
-      videoUrl: "https://www.w3schools.com/html/movie.mp4"
-    }
-  ]);
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      setPlayerInfo(data);
+    });
+
+  fetch("http://127.0.0.1:8000/api/tournaments", {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+      Accept: "application/json",
+    },
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      setTournaments(data);
+    })
+    .catch((err) => console.log(err));
 
 }, []);
+
 return (
      <div className="min-h-screen flex items-center justify-center bg-black p-6">
   <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
 
-        <PlayerProfileTop />
+        <PlayerProfileTop playerInfo={playerInfo} />
         {/* TOURNAMENT LIST */}
         <div className="w-full px-4 mt-4 flex flex-col gap-4">
 

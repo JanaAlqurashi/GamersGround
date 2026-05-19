@@ -7,6 +7,8 @@ import insta from "../assets/insta.svg";
 import snap from "../assets/snapchat.png";
 import x from "../assets/x.svg";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";//اضفت ذاعشان نخزن البيانات واذا فتحت الصفحه تجي البيانات
+import api from "../api";//اضفت ذا
 import Navbar from "./Navbar"
 import game from "../assets/game.png";
 import conemail from "../assets/conemail.png";
@@ -47,23 +49,156 @@ const TrophyCard = ({ icon, title, subtitle, count }) => (
 );
 
 export default function PlayerProfile() {
+
+  const [playerInfo, setPlayerInfo] = useState(null);//اضفت ذا 
+
+const [tournaments, setTournaments] = useState([]);
+
+const totalTournaments = tournaments.length;
+
+const gold = tournaments.filter(t => t.rank === "1ST").length;
+
+const silver = tournaments.filter(t => t.rank === "2ND").length;
+
+const bronze = tournaments.filter(t => t.rank === "3RD").length;
+
+const winRate =
+  totalTournaments > 0
+    ? Math.round((gold / totalTournaments) * 100) + "%"
+    : "0%";
+
+const stats = {
+  totalTournaments,
+  gold,
+  silver,
+  bronze,
+  winRate
+};
+
+
+useEffect(() => {
+  const fetchProfile = async () => {
+    try {
+      const res = await api.get("/api/player-profile");
+      setPlayerInfo(res.data);
+
+      const tournamentsRes = await api.get("/api/tournaments");
+      setTournaments(tournamentsRes.data);
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  fetchProfile();
+
+}, []);
+
+const handleFollow = async (playerId) => {
+  try {
+    const response = await api.post(`/follow/${playerId}`);
+
+    console.log(response.data);
+
+  } catch (error) {
+    console.log(error);
+  }
+};
+ const currentUser = JSON.parse(localStorage.getItem("user"));
+
+const isOwnProfile = currentUser?.id === playerInfo?.id;
   return (
      <div className="min-h-screen flex items-center justify-center bg-black p-6">
   <div className="w-[375px] min-h-[812px] bg-white rounded-[10px] shadow-2xl overflow-hidden border border-gray-300">
-    
-      <PlayerProfileTop/>
+    {/* <PlayerProfileTop/>عدلت هنا كان*/}
+      <PlayerProfileTop playerInfo={playerInfo} />
 
       {/* Player info */}
       <section className="bg-neutral-50 px-4 py-5 space-y-3">
-        <div className="text-sm text-neutral-700"><img src={game} alt="game" className="inline w-4 h-4" /> Main Game: Valorant</div>
-        <div className="text-sm text-neutral-700"><img src={age} alt="age" className="inline w-4 h-4" /> Age: 24</div>
-        <div className="text-sm text-neutral-700"><img src={conemail} alt="email" className="inline w-5 h-4" /> Contact Email:</div>
+        <div className="text-sm text-neutral-700"><img src={game} alt="game" className="inline w-4 h-4" /> Main Game: {playerInfo?.game || "Valorant"}</div>
+        <div className="text-sm text-neutral-700"><img src={age} alt="age" className="inline w-4 h-4" />Age: {playerInfo?.age || "24"}</div>
+        <div className="text-sm text-neutral-700"><img src={conemail} alt="email" className="inline w-5 h-4" /> Contact Email: {playerInfo?.contact_email}</div>
       </section>
+<section className="px-4 py-6">
+  <SectionTitle>SocialMedia</SectionTitle>
 
-  
+  <div className="grid grid-cols-4 gap-3">
+
+    {playerInfo?.social_media?.map((social, i) => (
+      <a
+        key={i}
+        href={social.url}
+        target="_blank"
+        rel="noreferrer"
+        className="flex flex-col items-center gap-2 border rounded-xl p-3"
+      >
+        <img
+          src={
+            social.platform === "x"
+              ? x
+              : social.platform === "instagram"
+              ? insta
+              : social.platform === "snapchat"
+              ? snap
+              : discord
+          }
+          alt="social"
+          className="w-6 h-6"
+        />
+
+        <span className="text-xs text-neutral-600">
+         {
+  social.url
+    .split("/")
+    .pop()
+    ?.split("?")[0]
+}
+        </span>
+      </a>
+    ))}
+
+  </div>
+</section>
+  {/*
       <section className="px-4 py-6">
         <SectionTitle>Social Media</SectionTitle>
 
+        <div className="grid grid-cols-4 gap-3">
+
+  {playerInfo?.social_media?.map((social, i) => (
+
+    <a
+      key={i}
+      href={social.url}
+      target="_blank"
+      rel="noreferrer"
+      className="flex flex-col items-center gap-2 border rounded-xl p-3"
+    >
+
+      <img
+        src={
+          social.platform === "x"
+            ? x
+            : social.platform === "instagram"
+            ? insta
+            : social.platform === "snapchat"
+            ? snap
+            : discord
+        }
+        alt="social"
+        className="w-6 h-6"
+      />
+
+      <span className="text-xs text-neutral-600">
+        {social.platform}
+      </span>
+
+    </a>
+
+  ))}
+
+</div>
+{/*
         <div className="grid grid-cols-4 gap-3">
           {[x, insta, snap, discord].map((icon, i) => (
             <button
@@ -77,12 +212,13 @@ export default function PlayerProfile() {
             </button>
           ))}
         </div>
-      </section>
-
+       
+      </section> 
+ */}
       <section className="bg-neutral-50 px-4 py-6">
         <div className="bg-blue-50 border rounded-lg p-6 text-center">
           <h3 className="text-lg font-medium">Tournament Participation</h3>
-          <p className="text-4xl text-blue-700 my-2">47</p>
+          <p className="text-4xl text-blue-700 my-2"> {stats.totalTournaments}</p>
           <p className="text-sm text-neutral-600">Total Tournaments</p>
         </div>
       </section>
@@ -94,19 +230,19 @@ export default function PlayerProfile() {
           icon="/gold.svg"
           title="Gold Trophy"
           subtitle="First Place"
-          count={12}
+          count={stats.gold}
         />
         <TrophyCard
           icon="/silver.svg"
           title="Silver Trophy"
           subtitle="Second Place"
-          count={18}
+         count={stats.silver}
         />
         <TrophyCard
           icon="/bronze.svg"
           title="Bronze Trophy"
           subtitle="Third Place"
-          count={9}
+          count={stats.bronze}
         />
       </section>
 
@@ -115,12 +251,22 @@ export default function PlayerProfile() {
         <SectionTitle>Performance Stats</SectionTitle>
 
         <div className="grid grid-cols-2 gap-4">
-          <StatCard value="83%" label="Win Rate" />
-          <StatCard value="47" label="Tournaments" />
+          <StatCard value={stats.winRate} label="Win Rate" />
+          <StatCard value={stats.totalTournaments} label="Tournaments" />
         </div>
       </section>
 
       {/* Bottom navigation */}
+      {
+  !isOwnProfile && (
+    <button
+      onClick={() => handleFollow(player.id)}
+      className="w-full h-10 bg-gradient-to-r from-blue-900 to-[#08223E] text-white rounded-md font-bold hover:bg-[#0a4f8a] active:scale-95 transition-all shadow-md mt-2"
+    >
+      Follow
+    </button>
+  )
+}
        <Navbar />
 
     </div>

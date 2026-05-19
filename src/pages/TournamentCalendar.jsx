@@ -10,7 +10,7 @@ import arrow from "../assets/arrow.png";
 import calender from "../assets/calendar.png";
 import vector from "../assets/calendar.png";
 
-import api from "../api";
+
 
 function TournamentCalendar() {
   const navigate = useNavigate();
@@ -18,7 +18,6 @@ function TournamentCalendar() {
   const [showModal, setShowModal] = useState(false);
   const [tournaments, setTournaments] = useState([]);
 
-<<<<<<< HEAD
   useEffect(() => {
     api.get("/api/tournaments")
       .then(res => setTournaments(res.data))
@@ -31,35 +30,6 @@ function TournamentCalendar() {
       const res = await api.post("/api/tournaments", newData);
       setTournaments([res.data, ...tournaments]);
       setShowModal(false);
-=======
-  // tournaments from backend
-  const [tournaments, setTournaments] = useState([]);
-
-  // fetch tournaments
-  useEffect(() => {
-    api
-      .get("/api/tournaments")
-      .then((res) => setTournaments(res.data))
-      .catch((err) => console.log(err));
-  }, []);
-
-  // save tournament
-  const handleSaveTournament = async (newData) => {
-    try {
-      const res = await api.post("/api/tournaments", {
-        name: newData.name,
-        date: newData.date,
-        time: newData.time,
-        link: newData.link,
-      });
-
-      // add new tournament instantly to UI
-      setTournaments([res.data, ...tournaments]);
-
-      // close modal
-      setShowModal(false);
-
->>>>>>> 053ba3ca908e3db6131f03e45263231d90775326
     } catch (error) {
       console.log(error);
     }

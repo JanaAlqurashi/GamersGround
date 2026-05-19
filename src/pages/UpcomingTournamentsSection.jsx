@@ -3,7 +3,6 @@ import api from "../api";
 function UpcomingTournamentsSection({ tournaments, setTournaments }) {
 
   const handleDelete = async (id) => {
-<<<<<<< HEAD
     const confirmDelete = window.confirm("Are you sure you want to delete this tournament?");
     if (!confirmDelete) return;
 
@@ -12,27 +11,6 @@ function UpcomingTournamentsSection({ tournaments, setTournaments }) {
       setTournaments(tournaments.filter((t) => t.id !== id));
     } catch (error) {
       console.log(error);
-=======
-
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this tournament?"
-    );
-
-    if (!confirmDelete) return;
-
-    try {
-
-      await api.get("http://localhost:8000/sanctum/csrf-cookie");
-
-      await api.delete(`http://localhost:8000/api/tournaments/${id}`);
-
-      setTournaments(tournaments.filter((t) => t.id !== id));
-
-    } catch (err) {
-
-      console.log(err);
-
->>>>>>> 053ba3ca908e3db6131f03e45263231d90775326
     }
   };
 

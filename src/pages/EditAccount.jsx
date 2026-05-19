@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";//اضفت ذا
 import arrow from "../assets/arrow.svg"
 import discordIcon from "../assets/discord.png";
 import profilepic from "../assets/profile.png";
 import xIcon from "../assets/x.svg";
 import instagramIcon from "../assets/insta.svg";
 import { useNavigate } from "react-router-dom";
+import api from "../api";//اضفت ذا
 
 function EditAccount(){
 
@@ -16,14 +17,57 @@ function EditAccount(){
   };
 
   const [formData, setFormData] = useState({
-    name: "Player Anderson",
-    email: "player@email.com",
-    instagram: "@Playeranderson",
-    x: "@Playeranderson",
-    discord: "player-anderson",
-    snapchat: "Player-anderson",
+    name: "",
+    contact_email: "",
+    instagram: "",
+    x: "",
+    discord: "",
+    snapchat: "",
   });
 
+  //اضفت ذا
+useEffect(() => {
+  const fetchProfile = async () => {
+    try {
+      const response = await api.get("/api/player-profile");
+
+      const player = response.data;
+      
+      console.log(player);
+      
+      setFormData({
+        name: player.name || "",
+        age: player.age || "",
+        game: player.game || "",
+        contact_email: player.contact_email || "",
+
+        instagram:
+          player.social_media?.find(
+            (s) => s.platform === "instagram"
+          )?.url || "",
+
+        x:
+          player.social_media?.find(
+            (s) => s.platform === "x"
+          )?.url || "",
+
+        snapchat:
+          player.social_media?.find(
+            (s) => s.platform === "snapchat"
+          )?.url || "",
+
+        discord:
+          player.social_media?.find(
+            (s) => s.platform === "discord"
+          )?.url || "",
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  fetchProfile();
+}, []);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -32,10 +76,37 @@ function EditAccount(){
     }));
   };
 
-  const handleSubmit = (e) => {
+const handleSubmit = async (e) => {//اضفت ذا
+  e.preventDefault();
+
+  try {
+
+    await api.post("/api/update-profile", {
+      name: formData.name,
+      age: formData.age,
+      game: formData.game,
+      contact_email: formData.contact_email,
+      instagram: formData.instagram,
+      x: formData.x,
+      discord: formData.discord,
+      snapchat: formData.snapchat,
+    });
+
+    alert("Profile updated successfully");
+    navigate("/PlayerProfile");
+
+  } catch (error) {
+    console.log(error.response.data);
+console.log(error.response.status);
+console.log(error);
+
+    alert("Error updating profile");
+}
+};
+  /*const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData);
-  };
+  };*/
 
   return (
     <div className="flex flex-col min-h-screen items-center bg-gray-100">
@@ -74,8 +145,8 @@ function EditAccount(){
               <label className="text-xs text-neutral-500 mb-1">Contact Email</label>
               <input
                 type="email"
-                name="email"
-                value={formData.email}
+                name="contact_email"
+                value={formData.contact_email}
                 onChange={handleChange}
                 className="bg-transparent text-base text-neutral-900 outline-none"
               />

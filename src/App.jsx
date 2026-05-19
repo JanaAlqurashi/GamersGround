@@ -13,7 +13,7 @@ import TournamentCalendar from "./pages/tournamentCalendar";
 import EditAccount from "./pages/EditAccount";
 import SearchPage from "./pages/SearchPage";
 import Notification from "./pages/Notification";
-
+import FollowingPage from "./pages/FollowingPage";
 import AddTournament from "./pages/AddTournament";
 function App() {
   return (
@@ -34,6 +34,7 @@ function App() {
          <Route path="/EditAccount" element={<EditAccount />} />
          <Route path="/SearchPage" element={<SearchPage />} />
         <Route path="/Notification" element={<Notification />} />
+        <Route path="/following" element={<FollowingPage />} />
       </Routes>
     </BrowserRouter>
   );

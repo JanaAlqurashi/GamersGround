@@ -24,11 +24,14 @@ function Login() {
   try {
     const res = await api.post("/api/login", { email, password });
 
-    localStorage.setItem('token', res.data.token);
+    
 
     const user = res.data?.user;
     if (!user) return;
 
+    localStorage.setItem("token", res.data.token);
+    localStorage.setItem("user", JSON.stringify(res.data.user));
+    
     if (user.type === "player") {
       navigate(res.data.profile_completed ? "/PlayerProfile" : "/PlayerProfInfo");
     } else if (user.type === "scout") {

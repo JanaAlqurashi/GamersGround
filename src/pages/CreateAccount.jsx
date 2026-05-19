@@ -48,7 +48,7 @@ const submit = async (e) => {
     });
 
     localStorage.setItem('token', res.data.token);
-
+    localStorage.setItem("user", JSON.stringify(res.data.user));
     if (selectedAccountType === "player") {
       navigate("/PlayerProfInfo");
     } else if (selectedAccountType === "scout") {
